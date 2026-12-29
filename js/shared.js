@@ -18,15 +18,28 @@ export const getLang = () => settings.lang;
 
 export function setLang(lang) {
   settings.lang = lang;
+  save();
+  document.documentElement.lang = lang;
+}
+
+/** name thay cho {name} trong câu. */
+export const t = (key, name = '') => STRINGS[settings.lang][key].replaceAll('{name}', name);
+
+export const store = {
+  get: (key) => settings[key],
+  set(key, value) {
+    settings[key] = value;
+    save();
+  },
+};
+
+function save() {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify(settings));
   } catch {
     // Chế độ riêng tư có thể chặn lưu; app vẫn chạy.
   }
-  document.documentElement.lang = lang;
 }
-
-export const t = (key) => STRINGS[settings.lang][key];
 
 export function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);
@@ -80,3 +93,8 @@ function tone(from, to, length, delay = 0, type = 'sine') {
 export const pop = (freq = 520) => tone(freq, freq * 1.8, 0.18);
 export const chomp = () => [0, 0.2, 0.4].forEach((d) => tone(220, 70, 0.14, d, 'square'));
 export const burp = () => tone(160, 55, 0.7, 0, 'sawtooth');
+export const note = (freq) => tone(freq, freq, 0.26, 0, 'triangle');
+export const roar = () => {
+  tone(90, 200, 0.45, 0, 'sawtooth');
+  tone(140, 60, 0.4, 0.3, 'square');
+};

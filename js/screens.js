@@ -1,11 +1,26 @@
 // Mỗi hàm trả về một màn hình. go(tên, tham số) để chuyển.
-import { AREAS, FLOWER } from './art.js';
-import { BUP } from './bup-art.js';
-import { bupScreen } from './bup.js';
-import { button, holdButton, homeButton, iconButton } from './controls.js';
+import { button, holdButton, homeButton } from './controls.js';
+import { danceScreen } from './dance.js';
+import { feedScreen } from './feed.js';
+import { feelingsScreen } from './feelings.js';
+import { garageScreen } from './garage.js';
 import { pillTabs } from './pill-tabs.js';
+import { ROSTER } from './roster.js';
 import { el, getLang, setLang, speak, t } from './shared.js';
+import { stationScreen } from './stations.js';
 import { LANGS } from './strings.js';
+import { buddy, monsterBox } from './ui.js';
+import { workshopScreen } from './workshop.js';
+
+// Sáu ô trong vườn: 5 lĩnh vực Nuri và gara.
+export const TILES = [
+  { id: 'body', to: 'dance', mascot: 'xixeo' },
+  { id: 'talk', to: 'stations', mascot: 'tutu' },
+  { id: 'social', to: 'feelings', mascot: 'bibo' },
+  { id: 'art', to: 'workshop', mascot: 'vut' },
+  { id: 'nature', to: 'feed', mascot: 'bup' },
+  { id: 'garage', to: 'garage' },
+];
 
 const screen = (...children) => el('section', { class: 'screen' }, ...children);
 const languageTabs = (onChange) => pillTabs(LANGS, getLang(), (id) => {
@@ -15,7 +30,7 @@ const languageTabs = (onChange) => pillTabs(LANGS, getLang(), (id) => {
 
 function start(go) {
   return screen(el('div', { class: 'center' },
-    el('div', { class: 'big-art', html: FLOWER }),
+    monsterBox(buddy()),
     el('h1', {}, t('appName')),
     button(t('start'), () => {
       go('garden');
@@ -25,17 +40,13 @@ function start(go) {
 }
 
 function garden(go) {
-  const tiles = AREAS.map((area) => {
-    const isBup = area.id === 'nature';
-    const tile = button('', () => {
-      if (isBup) return go('bup');
-      go('area', area.id);
-      speak(`${t(area.id)}. ${t('soon')}`);
-    });
+  const tiles = TILES.map(({ id, to, mascot }) => {
+    const tile = button('', () => go(to));
     tile.classList.add('tile');
-    tile.style.setProperty('--accent', `var(--${area.id})`);
-    if (isBup) tile.classList.add('night-tile');
-    tile.append(el('div', { class: 'art', html: isBup ? BUP : area.art }), el('h2', {}, t(area.id)));
+    tile.dataset.id = id;
+    tile.style.setProperty('--accent', `var(--${id})`);
+    const spec = ROSTER.find((r) => r.id === mascot) ?? buddy();
+    tile.append(monsterBox(spec, 'art'), el('h2', {}, t(id)));
     return tile;
   });
 
@@ -49,20 +60,6 @@ function garden(go) {
       }),
     ),
     el('div', { class: 'garden' }, ...tiles),
-  );
-}
-
-function area(go, id) {
-  const { art } = AREAS.find((a) => a.id === id);
-  const badge = el('div', { class: 'big-art badge', html: art });
-  badge.style.setProperty('--accent', `var(--${id})`);
-  return screen(
-    el('header', { class: 'header' },
-      homeButton(go),
-      el('h1', {}, t(id)),
-      iconButton('listen', t('listen'), () => speak(`${t(id)}. ${t('soon')}`)),
-    ),
-    el('div', { class: 'center' }, badge, el('h2', {}, t('soon'))),
   );
 }
 
@@ -116,4 +113,12 @@ function parent(go) {
   );
 }
 
-export const SCREENS = { start, garden, area, gate, parent, bup: bupScreen };
+export const SCREENS = {
+  start, garden, gate, parent,
+  dance: danceScreen,
+  stations: stationScreen,
+  feelings: feelingsScreen,
+  workshop: workshopScreen,
+  feed: feedScreen,
+  garage: garageScreen,
+};

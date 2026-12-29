@@ -10,6 +10,7 @@
   --social: #e879a6;
   --art: #9b7ede;
   --nature: #4caf7a;
+  --garage: #5b5480;
   --radius: 32px;
   --tap: 72px;
   --gap: clamp(12px, 2.5vmin, 28px);
@@ -76,9 +77,8 @@ h2 { font-size: clamp(20px, 3.4vmin, 32px); font-weight: 700; }
 .btn svg { width: 100%; height: 100%; display: block; }
 
 /* Thẻ lĩnh vực */
-.garden { flex: 1; min-height: 0; display: grid; gap: var(--gap); grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(2, 1fr); }
-.garden > .tile { grid-column: span 2; }
-.garden > .tile:nth-child(4) { grid-column: 2 / span 2; }
+.garden { flex: 1; min-height: 0; display: grid; gap: var(--gap); grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+
 
 .tile {
   min-height: 0;
@@ -93,12 +93,6 @@ h2 { font-size: clamp(20px, 3.4vmin, 32px); font-weight: 700; }
   text-shadow: 0 2px 4px var(--shadow);
 }
 .tile .art { flex: 1; min-height: 0; width: 100%; }
-.tile .art svg { width: 100%; height: 100%; }
-.tile:nth-child(odd) .art { animation: bob 3.2s ease-in-out infinite; }
-.tile:nth-child(even) .art { animation: bob 3.8s ease-in-out -1.5s infinite; }
-
-.big-art { height: min(42vh, 60vw); width: min(42vh, 60vw); animation: bob 3s ease-in-out infinite; }
-.badge { background: var(--accent); border-radius: 50%; padding: 6%; }
 
 /* Tab dạng viên thuốc */
 .pill-tabs { display: inline-flex; gap: 6px; padding: 6px; background: var(--cream); border-radius: 999px; box-shadow: 0 6px 0 var(--shadow); }
@@ -122,9 +116,7 @@ h2 { font-size: clamp(20px, 3.4vmin, 32px); font-weight: 700; }
 .hold.is-holding::after { opacity: 1; transform: scale(1); transition: transform 3s linear, opacity .2s; }
 
 @media (orientation: portrait) {
-  .garden { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); }
-  .garden > .tile, .garden > .tile:nth-child(4) { grid-column: span 1; }
-  .garden > .tile:nth-child(5) { grid-column: 1 / -1; }
+  .garden { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
 }
 
 /* Điện thoại: tiêu đề xuống dòng riêng */
@@ -155,20 +147,49 @@ h2 { font-size: clamp(20px, 3.4vmin, 32px); font-weight: 700; }
   animation: fog 12s ease-in-out infinite alternate;
 }
 .night > * { position: relative; }
-.tile.night-tile { background: linear-gradient(#2a1757, #4d2a80); }
 
-.wish { display: flex; align-items: center; justify-content: center; gap: var(--gap); min-height: 72px; }
-.wish-candy { width: 72px; height: 72px; flex: none; }
+.line { align-self: center; text-align: center; min-height: 1.4em; max-width: 100%; padding: 4px 18px; border-radius: 999px; background: rgba(21, 12, 51, .82); }
+.wish-candy { width: 64px; height: 64px; flex: none; }
 .wish-candy:empty { display: none; }
-.bup { width: min(100%, 62vh, 620px); flex: 0 1 auto; min-height: 0; animation: bob 2.6s ease-in-out infinite; }
-.bup svg { width: 100%; height: 100%; display: block; overflow: visible; }
-.bup-skin { fill: var(--skin, #7a5cc0); transition: fill .4s; }
-.bup-glow { animation: glow 1.8s ease-in-out infinite alternate; }
-.bup-pupil { animation: look 4s ease-in-out infinite; }
-.bup-mouth { transform-origin: 160px 132px; transition: transform .2s; }
-.bup.is-open .bup-mouth { transform: scale(1.08, 1.25); }
-.bup.is-chewing .bup-mouth { animation: chew .22s ease-in-out 3; }
-.bup-drool { transform-origin: 232px 186px; animation: drip 2.4s ease-in infinite; }
+
+/* Xe quái vật */
+.monster { width: 100%; height: 100%; display: block; overflow: visible; }
+.hero { flex: 1 1 0; min-height: 0; width: min(100%, 620px); animation: bob 2.6s ease-in-out infinite; }
+.hero.small { width: 55%; flex: none; height: 100%; }
+.mini { width: 100%; aspect-ratio: 460 / 375; }
+.monster .jaw { transform-origin: 220px 174px; animation: breathe 2.4s ease-in-out infinite; }
+.monster .iris { animation: glow 1.8s ease-in-out infinite alternate; }
+.monster .pupil { animation: look 4s ease-in-out infinite; }
+.monster .drool { transform-origin: 154px 236px; animation: drip 2.4s ease-in infinite; }
+.monster .leg { animation: step .8s ease-in-out infinite alternate; }
+.monster .l1 { animation-delay: -.8s; }
+.monster .wing { transform-origin: 118px 170px; animation: step 1.2s ease-in-out infinite alternate; }
+.monster .siren { animation: blink .5s steps(2) infinite; }
+.monster .smoke { animation: puff 2s ease-out infinite; }
+.monster .spin { transform-origin: center; transform-box: fill-box; animation: spin .5s linear infinite; }
+.monster .waves { animation: fog 2s ease-in-out infinite alternate; }
+.is-chewing .monster .jaw { animation: chew .23s ease-in-out 3; }
+.tile .monster * , .option .monster * , .mini:not(.is-chewing) .monster * { animation: none; }
+.hero.still, .hero.still .monster * { animation-play-state: paused; }
+.hero.dancing { animation: dance .6s ease-in-out infinite; }
+.hero.drive { animation: drive 2.6s ease-in-out; }
+.arrive { animation: arrive .9s ease-out; }
+
+/* Ga, xưởng, gara */
+.station { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: var(--gap); }
+.btn.thing { width: min(36%, 34vh); aspect-ratio: 1; height: auto; padding: 4%; }
+.wiggle { animation: wiggle .6s ease-in-out; }
+.word { min-height: 1.3em; }
+.tabs { display: flex; justify-content: center; max-width: 100%; overflow-x: auto; flex: none; padding-bottom: 8px; }
+.tabs .pill-tabs { margin: 0 auto; }
+.options { display: flex; gap: 12px; overflow-x: auto; flex: none; padding: 4px 4px 10px; }
+.btn.option { flex: none; width: clamp(72px, 14vmin, 112px); height: clamp(72px, 14vmin, 112px); padding: 6px; background: #3a2a66; }
+.btn.option:first-child { margin-left: auto; }
+.btn.option:last-child { margin-right: auto; }
+.btn[aria-pressed="true"] { outline: 6px solid #ffd23f; }
+.swatch { display: block; width: 100%; height: 100%; border-radius: 50%; border: 4px solid #fff; }
+.garage { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(180px, 40vw), 1fr)); gap: var(--gap); padding: 8px; align-content: start; }
+.btn.pick { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px; background: #3a2a66; color: #fff; }
 
 .belly { display: flex; gap: 10px; min-height: 22px; width: calc(var(--slots) * 32px); justify-content: center; }
 .belly span { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #fff; animation: screen-in .3s; }
@@ -178,7 +199,16 @@ h2 { font-size: clamp(20px, 3.4vmin, 32px); font-weight: 700; }
 .flyer svg { width: 100%; height: 100%; }
 
 @keyframes fog { to { transform: translateX(12%); } }
-@keyframes glow { to { filter: drop-shadow(0 0 10px #e8ff5a); } }
+@keyframes glow { to { filter: drop-shadow(0 0 12px #ffb020); } }
+@keyframes breathe { 50% { transform: scaleY(1.05); } }
+@keyframes step { to { transform: rotate(5deg); } }
+@keyframes blink { 50% { fill: #2e7bff; } }
+@keyframes puff { to { transform: translateY(-16px); opacity: 0; } }
+@keyframes spin { 50% { transform: scaleX(.15); } }
+@keyframes dance { 25% { transform: translateY(-9%) rotate(-7deg); } 75% { transform: translateY(-9%) rotate(7deg); } }
+@keyframes drive { 45% { transform: translateX(120vw); } 46% { transform: translateX(-120vw); } }
+@keyframes arrive { from { transform: translateX(-120%); } }
+@keyframes wiggle { 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
 @keyframes look { 0%, 40% { transform: none; } 50%, 70% { transform: translateX(-7px); } 80%, 90% { transform: translateX(7px); } }
 @keyframes chew { 50% { transform: scale(1.05, .45); } }
 @keyframes drip { 0% { transform: scaleY(.3); } 80% { transform: scaleY(1.2); } 100% { transform: scaleY(.3); } }
@@ -186,10 +216,13 @@ h2 { font-size: clamp(20px, 3.4vmin, 32px); font-weight: 700; }
 /* Màn hình thấp (điện thoại xoay ngang): nhường chỗ cho nhân vật */
 @media (max-height: 500px) {
   :root { --tap: 56px; --gap: 8px; }
-  .wish, .wish-candy { min-height: 40px; }
-  .wish-candy { width: 40px; height: 40px; }
+  .wish-candy { width: 34px; height: 34px; }
   .night h1 { font-size: 22px; }
-  .bup { width: min(100%, 90vh); }
+  .night .line { font-size: 16px; }
+  .btn.option { width: 48px; height: 48px; min-width: 48px; min-height: 48px; }
+  .options { padding-bottom: 6px; }
+  .btn.thing { width: 96px; }
+  .pill-tabs button { min-height: 40px; }
   .belly { min-height: 0; }
   .belly:empty { display: none; }
   .btn.food { width: 64px; height: 64px; }
