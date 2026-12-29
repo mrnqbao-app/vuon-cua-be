@@ -93,6 +93,7 @@ h2 { font-size: clamp(20px, 3.4vmin, 32px); font-weight: 700; }
   text-shadow: 0 2px 4px var(--shadow);
 }
 .tile .art { flex: 1; min-height: 0; width: 100%; }
+.tile .art svg { width: 100%; height: 100%; }
 .tile:nth-child(odd) .art { animation: bob 3.2s ease-in-out infinite; }
 .tile:nth-child(even) .art { animation: bob 3.8s ease-in-out -1.5s infinite; }
 
@@ -138,4 +139,58 @@ h2 { font-size: clamp(20px, 3.4vmin, 32px); font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::after { animation: none !important; }
+}
+
+/* Cảnh đêm ma quái của đội xe quái vật */
+.night {
+  color: #f4f0ff;
+  background:
+    radial-gradient(circle at 82% 16%, #fdf6c8 0 6vmin, rgba(253, 246, 200, .18) 6.5vmin 11vmin, transparent 12vmin),
+    linear-gradient(#150c33, #3d2066 62%, #1f3b33 62%, #10201c);
+}
+.night::before {
+  content: ""; position: fixed; inset: 45% -30% 0; pointer-events: none;
+  background: radial-gradient(ellipse at 30% 60%, rgba(176, 130, 255, .28), transparent 45%),
+              radial-gradient(ellipse at 70% 40%, rgba(125, 255, 180, .18), transparent 45%);
+  animation: fog 12s ease-in-out infinite alternate;
+}
+.night > * { position: relative; }
+.tile.night-tile { background: linear-gradient(#2a1757, #4d2a80); }
+
+.wish { display: flex; align-items: center; justify-content: center; gap: var(--gap); min-height: 72px; }
+.wish-candy { width: 72px; height: 72px; flex: none; }
+.wish-candy:empty { display: none; }
+.bup { width: min(100%, 62vh, 620px); flex: 0 1 auto; min-height: 0; animation: bob 2.6s ease-in-out infinite; }
+.bup svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.bup-skin { fill: var(--skin, #7a5cc0); transition: fill .4s; }
+.bup-glow { animation: glow 1.8s ease-in-out infinite alternate; }
+.bup-pupil { animation: look 4s ease-in-out infinite; }
+.bup-mouth { transform-origin: 160px 132px; transition: transform .2s; }
+.bup.is-open .bup-mouth { transform: scale(1.08, 1.25); }
+.bup.is-chewing .bup-mouth { animation: chew .22s ease-in-out 3; }
+.bup-drool { transform-origin: 232px 186px; animation: drip 2.4s ease-in infinite; }
+
+.belly { display: flex; gap: 10px; min-height: 22px; width: calc(var(--slots) * 32px); justify-content: center; }
+.belly span { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #fff; animation: screen-in .3s; }
+.tray { display: flex; justify-content: center; gap: var(--gap); flex-wrap: wrap; }
+.btn.food { width: clamp(72px, 15vmin, 128px); height: clamp(72px, 15vmin, 128px); padding: 8px; }
+.flyer { position: fixed; pointer-events: none; z-index: 5; }
+.flyer svg { width: 100%; height: 100%; }
+
+@keyframes fog { to { transform: translateX(12%); } }
+@keyframes glow { to { filter: drop-shadow(0 0 10px #e8ff5a); } }
+@keyframes look { 0%, 40% { transform: none; } 50%, 70% { transform: translateX(-7px); } 80%, 90% { transform: translateX(7px); } }
+@keyframes chew { 50% { transform: scale(1.05, .45); } }
+@keyframes drip { 0% { transform: scaleY(.3); } 80% { transform: scaleY(1.2); } 100% { transform: scaleY(.3); } }
+
+/* Màn hình thấp (điện thoại xoay ngang): nhường chỗ cho nhân vật */
+@media (max-height: 500px) {
+  :root { --tap: 56px; --gap: 8px; }
+  .wish, .wish-candy { min-height: 40px; }
+  .wish-candy { width: 40px; height: 40px; }
+  .night h1 { font-size: 22px; }
+  .bup { width: min(100%, 90vh); }
+  .belly { min-height: 0; }
+  .belly:empty { display: none; }
+  .btn.food { width: 64px; height: 64px; }
 }

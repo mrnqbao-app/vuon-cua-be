@@ -1,5 +1,7 @@
 // Mỗi hàm trả về một màn hình. go(tên, tham số) để chuyển.
 import { AREAS, FLOWER } from './art.js';
+import { BUP } from './bup-art.js';
+import { bupScreen } from './bup.js';
 import { button, holdButton, homeButton, iconButton } from './controls.js';
 import { pillTabs } from './pill-tabs.js';
 import { el, getLang, setLang, speak, t } from './shared.js';
@@ -24,13 +26,16 @@ function start(go) {
 
 function garden(go) {
   const tiles = AREAS.map((area) => {
+    const isBup = area.id === 'nature';
     const tile = button('', () => {
+      if (isBup) return go('bup');
       go('area', area.id);
       speak(`${t(area.id)}. ${t('soon')}`);
     });
     tile.classList.add('tile');
     tile.style.setProperty('--accent', `var(--${area.id})`);
-    tile.append(el('div', { class: 'art', html: area.art }), el('h2', {}, t(area.id)));
+    if (isBup) tile.classList.add('night-tile');
+    tile.append(el('div', { class: 'art', html: isBup ? BUP : area.art }), el('h2', {}, t(area.id)));
     return tile;
   });
 
@@ -111,4 +116,4 @@ function parent(go) {
   );
 }
 
-export const SCREENS = { start, garden, area, gate, parent };
+export const SCREENS = { start, garden, area, gate, parent, bup: bupScreen };

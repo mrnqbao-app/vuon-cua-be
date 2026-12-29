@@ -57,20 +57,26 @@ export function speak(text) {
 
 let audio;
 
-/** Tiếng "bụp" tổng hợp, không cần file. Gọi lần đầu từ một cú chạm. */
-export function pop(freq = 520) {
+/** Một nốt tổng hợp, không cần file. Gọi lần đầu từ một cú chạm. */
+function tone(from, to, length, delay = 0, type = 'sine') {
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!Ctx) return;
   audio ??= new Ctx();
   if (audio.state !== 'running') audio.resume();
   const osc = audio.createOscillator();
   const gain = audio.createGain();
-  const now = audio.currentTime;
-  osc.frequency.setValueAtTime(freq, now);
-  osc.frequency.exponentialRampToValueAtTime(freq * 1.8, now + 0.12);
-  gain.gain.setValueAtTime(0.2, now);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+  const start = audio.currentTime + delay;
+  osc.type = type;
+  osc.frequency.setValueAtTime(from, start);
+  osc.frequency.exponentialRampToValueAtTime(to, start + length * 0.7);
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.exponentialRampToValueAtTime(0.2, start + 0.01);
+  gain.gain.exponentialRampToValueAtTime(0.001, start + length);
   osc.connect(gain).connect(audio.destination);
-  osc.start(now);
-  osc.stop(now + 0.2);
+  osc.start(start);
+  osc.stop(start + length + 0.02);
 }
+
+export const pop = (freq = 520) => tone(freq, freq * 1.8, 0.18);
+export const chomp = () => [0, 0.2, 0.4].forEach((d) => tone(220, 70, 0.14, d, 'square'));
+export const burp = () => tone(160, 55, 0.7, 0, 'sawtooth');

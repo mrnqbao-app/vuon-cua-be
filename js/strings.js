@@ -8,6 +8,11 @@ export const LANGS = [
 export const STRINGS = {
   vi: {
     appName: 'Vườn Của Bé',
+    bupTitle: 'Cho Bụp ăn', hungry: 'Gừ gừ! Bụp đói bụng quá.', yum: 'Nhoàm nhoàm, ngon quá!', again: 'Chơi nữa',
+    full: 'Ợ! Bụp no rồi. Con đi tìm một đồ vật màu đỏ trong nhà nhé!',
+    red: 'Đỏ', yellow: 'Vàng', green: 'Xanh lá', blue: 'Xanh dương',
+    want_red: 'Bụp thèm kẹo màu đỏ.', want_yellow: 'Bụp thèm kẹo màu vàng.', want_green: 'Bụp thèm kẹo màu xanh lá.', want_blue: 'Bụp thèm kẹo màu xanh dương.',
+    funny_red: 'Ối, Bụp hoá đỏ rồi!', funny_yellow: 'Ối, Bụp hoá vàng rồi!', funny_green: 'Ối, Bụp hoá xanh lá rồi!', funny_blue: 'Ối, Bụp hoá xanh dương rồi!',
     start: 'Chạm để chơi',
     hello: 'Chào con! Con muốn chơi gì nào?',
     body: 'Vận động', talk: 'Trò chuyện', social: 'Bạn bè', art: 'Sáng tạo', nature: 'Khám phá',
@@ -25,6 +30,11 @@ export const STRINGS = {
   },
   en: {
     appName: 'My Little Garden',
+    bupTitle: 'Feed Bup', hungry: 'Grrr! Bup is so hungry.', yum: 'Munch munch, yummy!', again: 'Play again',
+    full: 'Burp! Bup is full. Can you find something red at home?',
+    red: 'Red', yellow: 'Yellow', green: 'Green', blue: 'Blue',
+    want_red: 'Bup wants a red candy.', want_yellow: 'Bup wants a yellow candy.', want_green: 'Bup wants a green candy.', want_blue: 'Bup wants a blue candy.',
+    funny_red: 'Whoa, Bup turned red!', funny_yellow: 'Whoa, Bup turned yellow!', funny_green: 'Whoa, Bup turned green!', funny_blue: 'Whoa, Bup turned blue!',
     start: 'Tap to play',
     hello: 'Hello! What do you want to play?',
     body: 'Move', talk: 'Talk', social: 'Friends', art: 'Create', nature: 'Explore',
@@ -42,6 +52,11 @@ export const STRINGS = {
   },
   ko: {
     appName: '나의 작은 정원',
+    bupTitle: '붑에게 간식 주기', hungry: '크르릉! 붑은 배가 고파.', yum: '냠냠, 맛있다!', again: '또 놀기',
+    full: '꺼억! 붑은 배불러. 집에서 빨간색 물건을 찾아볼까?',
+    red: '빨간색', yellow: '노란색', green: '초록색', blue: '파란색',
+    want_red: '붑은 빨간 사탕이 먹고 싶어.', want_yellow: '붑은 노란 사탕이 먹고 싶어.', want_green: '붑은 초록 사탕이 먹고 싶어.', want_blue: '붑은 파란 사탕이 먹고 싶어.',
+    funny_red: '어머, 붑이 빨개졌어!', funny_yellow: '어머, 붑이 노래졌어!', funny_green: '어머, 붑이 초록색이 됐어!', funny_blue: '어머, 붑이 파래졌어!',
     start: '눌러서 놀기',
     hello: '안녕! 뭐 하고 놀까?',
     body: '몸놀이', talk: '말놀이', social: '친구', art: '만들기', nature: '탐구',

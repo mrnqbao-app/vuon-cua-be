@@ -1,5 +1,5 @@
 // Đổi VERSION mỗi khi phát hành file mới.
-const VERSION = 'r0-1';
+const VERSION = 'r1-1';
 const FILES = [
   './',
   'index.html',
@@ -7,6 +7,9 @@ const FILES = [
   'styles/theme.css',
   'js/app.js',
   'js/art.js',
+  'js/bup-art.js',
+  'js/bup-logic.js',
+  'js/bup.js',
   'js/controls.js',
   'js/pill-tabs.js',
   'js/screens.js',
