@@ -1,0 +1,13 @@
+{
+  "name": "Vườn Của Bé",
+  "short_name": "Vườn Của Bé",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#bfe6ff",
+  "theme_color": "#bfe6ff",
+  "icons": [
+    { "src": "icons/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
