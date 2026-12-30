@@ -9,7 +9,7 @@ function go(name, param) {
   go.current = name;
   root.replaceChildren(SCREENS[name](go, param));
   // Trò nhảy tự điều khiển nhạc; màn chào chưa có cú chạm nên chưa phát được.
-  if (name === 'start' || name === 'dance') stopMusic();
+  if (['start', 'dance', 'band'].includes(name)) stopMusic();
   else playMusic(['garden', 'garage', 'workshop'].includes(name) ? 'garden' : 'play');
   document.title = t('appName');
 }

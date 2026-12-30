@@ -1,26 +1,22 @@
 // Mỗi hàm trả về một màn hình. go(tên, tham số) để chuyển.
-import { button, holdButton, homeButton, musicButton } from './controls.js';
+import { bandScreen } from './band.js';
+import { button, homeButton } from './controls.js';
 import { danceScreen } from './dance.js';
 import { feedScreen } from './feed.js';
 import { feelingsScreen } from './feelings.js';
+import { flashlightScreen } from './flashlight.js';
 import { garageScreen } from './garage.js';
+import { mapScreen } from './map.js';
 import { pillTabs } from './pill-tabs.js';
-import { ROSTER } from './roster.js';
+import { repairScreen } from './repair.js';
+import { roadScreen } from './road.js';
+import { shadowScreen } from './shadow.js';
 import { el, getLang, setLang, speak, t } from './shared.js';
 import { stationScreen } from './stations.js';
 import { LANGS } from './strings.js';
 import { buddy, monsterBox } from './ui.js';
+import { washScreen } from './wash.js';
 import { workshopScreen } from './workshop.js';
-
-// Sáu ô trong vườn: 5 lĩnh vực Nuri và gara.
-export const TILES = [
-  { id: 'body', to: 'dance', mascot: 'xixeo' },
-  { id: 'talk', to: 'stations', mascot: 'tutu' },
-  { id: 'social', to: 'feelings', mascot: 'bibo' },
-  { id: 'art', to: 'workshop', mascot: 'vut' },
-  { id: 'nature', to: 'feed', mascot: 'bup' },
-  { id: 'garage', to: 'garage' },
-];
 
 const screen = (...children) => el('section', { class: 'screen' }, ...children);
 const languageTabs = (onChange) => pillTabs(LANGS, getLang(), (id) => {
@@ -37,33 +33,6 @@ function start(go) {
       speak(t('hello'));
     }),
   ));
-}
-
-function garden(go) {
-  const tiles = TILES.map(({ id, to, mascot }) => {
-    const tile = button('', () => go(to));
-    tile.classList.add('tile');
-    tile.dataset.id = id;
-    tile.style.setProperty('--accent', `var(--${id})`);
-    const spec = ROSTER.find((r) => r.id === mascot) ?? buddy();
-    tile.append(monsterBox(spec, 'art'), el('h2', {}, t(id)));
-    return tile;
-  });
-
-  return screen(
-    el('header', { class: 'header' },
-      holdButton('grownups', t('grownups'), () => go('gate')),
-      el('h1', {}, t('appName')),
-      el('div', { class: 'actions' },
-        musicButton('garden'),
-        languageTabs(() => {
-          go('garden');
-          speak(t('hello'));
-        }),
-      ),
-    ),
-    el('div', { class: 'garden' }, ...tiles),
-  );
 }
 
 // Cổng phụ huynh: phép nhân mà bé 4 tuổi không giải được.
@@ -117,7 +86,14 @@ function parent(go) {
 }
 
 export const SCREENS = {
-  start, garden, gate, parent,
+  start, gate, parent,
+  garden: mapScreen,
+  wash: washScreen,
+  flashlight: flashlightScreen,
+  band: bandScreen,
+  shadow: shadowScreen,
+  road: roadScreen,
+  repair: repairScreen,
   dance: danceScreen,
   stations: stationScreen,
   feelings: feelingsScreen,

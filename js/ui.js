@@ -2,6 +2,7 @@
 import { homeButton, iconButton, musicButton } from './controls.js';
 import { monster } from './monster.js';
 import { ROSTER, isValidSpec } from './roster.js';
+import { scene } from './scenes.js';
 import { el, getLang, pop, roar, speak, store, t } from './shared.js';
 
 export const savedMonsters = () => (store.get('mine') || []).filter(isValidSpec);
@@ -64,13 +65,46 @@ export function flash(node, className, ms) {
   setTimeout(() => node.classList.remove(className), ms);
 }
 
+export function shuffle(list, random = Math.random) {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+/** Theo ngón tay trên một vùng. onPoint(x, y, khung, 'down' | 'move') */
+export function drag(node, onPoint, onEnd) {
+  let down = false;
+  const report = (e, type) => {
+    const box = node.getBoundingClientRect();
+    onPoint(e.clientX - box.left, e.clientY - box.top, box, type);
+  };
+  node.classList.add('draggable');
+  node.addEventListener('pointerdown', (e) => {
+    down = true;
+    node.setPointerCapture(e.pointerId);
+    report(e, 'down');
+  });
+  node.addEventListener('pointermove', (e) => down && report(e, 'move'));
+  const end = () => {
+    if (!down) return;
+    down = false;
+    onEnd?.();
+  };
+  node.addEventListener('pointerup', end);
+  node.addEventListener('pointercancel', end);
+}
+
 /** Hẹn giờ chỉ chạy nếu bé còn ở màn hình đó. */
 export const after = (screen, ms, fn) => setTimeout(() => screen.isConnected && fn(), ms);
 
 /** Khung màn chơi: nút về nhà, tiêu đề, nút nghe lại, câu thoại. */
 export function playScreen(go, title, ...children) {
   const track = ['workshop', 'garage'].includes(go.current) ? 'garden' : 'play';
-  return frame(go, title, go.current === 'dance' ? null : musicButton(track), children);
+  // Trò nhảy và ban nhạc: âm nhạc là luật chơi, không có nút tắt.
+  return frame(go, title, ['dance', 'band'].includes(go.current) ? null : musicButton(track), children);
 }
 
 function frame(go, title, music, children) {
@@ -80,6 +114,7 @@ function frame(go, title, music, children) {
     speak(text);
   };
   const screen = el('section', { class: 'screen night' },
+    el('div', { class: 'bg', html: scene(go.current) }),
     el('header', { class: 'header' },
       homeButton(go),
       el('h1', {}, title),

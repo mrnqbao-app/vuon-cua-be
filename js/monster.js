@@ -37,6 +37,7 @@ const tube = (d, color) => limb(d, color, 30, 17, ' class="arm"');
 
 // Phần đi lại: back vẽ sau thân, front vẽ đè lên thân.
 export const BASES = {
+  none: {}, // trò gắn bánh
   wheels: { front: (uid) => wheel(96, 296, 36, uid) + wheel(344, 296, 36, uid) },
   legs: {
     back: (c) => [

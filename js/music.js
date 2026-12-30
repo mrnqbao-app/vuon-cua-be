@@ -20,6 +20,18 @@ export const TRACKS = {
   },
 };
 
+// Ban nhạc: mỗi bè một mẫu 8 ô, bé bật tắt từng bè.
+export const bandLayers = new Set();
+const PARTS = {
+  drum: { wave: 'sine', level: 0.25, length: 0.14, notes: [33, 0, 0, 0, 33, 0, 33, 0] },
+  bass: { wave: 'triangle', level: 0.16, length: 0.3, notes: [43, 0, 43, 46, 0, 48, 0, 46] },
+  lead: { wave: 'square', level: 0.035, length: 0.25, notes: [67, 70, 72, 0, 74, 72, 70, 0] },
+  bell: { wave: 'sine', level: 0.07, length: 0.7, notes: [86, 0, 0, 0, 82, 0, 0, 0] },
+  boing: { wave: 'sawtooth', level: 0.04, length: 0.2, notes: [0, 0, 55, 0, 0, 0, 62, 60] },
+  clap: { wave: 'square', level: 0.05, length: 0.06, notes: [0, 0, 96, 0, 0, 0, 96, 0] },
+};
+TRACKS.band = { bpm: 100 };
+
 const freq = (midi) => 440 * 2 ** ((midi - 69) / 12);
 
 let current = null; // tên bản đang phát
@@ -53,6 +65,16 @@ function schedule() {
   // Nhỏ nhạc khi đang đọc lời để bé nghe rõ.
   master.gain.setTargetAtTime(Date.now() < quietUntil ? 0.25 : 1, ctx.currentTime, 0.15);
   while (next < ctx.currentTime + 0.3) {
+    if (!track.lead) {
+      for (const id of bandLayers) {
+        const part = PARTS[id];
+        const midi = part.notes[step % part.notes.length];
+        if (midi) voice(ctx, midi, next, part.length, part.wave, part.level);
+      }
+      step += 1;
+      next += half;
+      continue;
+    }
     const i = step % track.lead.length;
     if (track.lead[i]) voice(ctx, track.lead[i], next, half * 1.6, track.wave, track.wave === 'square' ? 0.035 : 0.07);
     if (i % 4 === 0) voice(ctx, track.bass[(i / 4) % track.bass.length], next, half * 3.4, 'sine', 0.1);

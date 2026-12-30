@@ -1,6 +1,6 @@
 {
-  "name": "Gara Quái Vật",
-  "short_name": "Gara Quái Vật",
+  "name": "Monster Garage",
+  "short_name": "Monster Garage",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

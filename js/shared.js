@@ -11,8 +11,8 @@ function load() {
   }
 }
 
-const settings = { lang: 'vi', ...load() };
-if (!LANGS.some((l) => l.id === settings.lang)) settings.lang = 'vi';
+const settings = { lang: 'en', ...load() };
+if (!LANGS.some((l) => l.id === settings.lang)) settings.lang = 'en';
 
 export const getLang = () => settings.lang;
 

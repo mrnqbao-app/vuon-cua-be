@@ -3,6 +3,8 @@ const svg = (body) => `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="
 const INK = '#2f3a56';
 
 export const ICONS = {
+  left: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  right: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   musicOn: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="17" r="3"/><circle cx="17.5" cy="15" r="3"/></svg>',
   musicOff: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g opacity=".4"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="17" r="3"/><circle cx="17.5" cy="15" r="3"/></g><path d="M3 3l18 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
   home: svg(`<path d="M12 48 50 16l38 32v38H62V62H38v24H12z" fill="${INK}" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/>`),
