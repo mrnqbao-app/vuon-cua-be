@@ -18,17 +18,26 @@ export const BODIES = {
   tank: 'M150 52h140l28 66h56q34 4 34 40v96q-4 30-34 32H66q-30-2-34-32v-96q0-36 34-40h56z',
 };
 
-const spiderLeg = (i, [hx, hy], [kx, ky], [fx, fy], color) => `<g class="leg l${i % 2}" style="transform-origin:${hx}px ${hy}px">
-  <path d="M${hx} ${hy}L${kx} ${ky}L${fx} ${fy}" fill="none" stroke="${INK}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M${hx} ${hy}L${kx} ${ky}L${fx} ${fy}" fill="none" stroke="${color}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="${kx}" cy="${ky}" r="10" fill="${color}" stroke="${INK}" stroke-width="4"/></g>`;
+// Ống tròn: viền, màu, rồi vệt sáng phía trên để thấy khối.
+const limb = (d, color, outer, inner, cls = '') => `<g${cls}><path d="${d}" fill="none" stroke="${INK}" stroke-width="${outer}" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="${d}" fill="none" stroke="${color}" stroke-width="${inner}" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="${d}" fill="none" stroke="#fff" opacity=".35" stroke-width="${inner / 3}" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2 -3)"/></g>`;
 
-const wheel = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${INK}"/><circle cx="${x}" cy="${y}" r="${r * 0.6}" fill="#6d628f"/><circle cx="${x}" cy="${y}" r="${r * 0.22}" fill="#ffd23f"/>`;
-const tube = (d, color) => `<path class="arm" d="${d}" fill="none" stroke="${INK}" stroke-width="28" stroke-linecap="round"/><path class="arm" d="${d}" fill="none" stroke="${color}" stroke-width="15" stroke-linecap="round"/>`;
+const spiderLeg = (i, [hx, hy], [kx, ky], [fx, fy], color) => `<g class="leg l${i % 2}" style="transform-origin:${hx}px ${hy}px">
+  ${limb(`M${hx} ${hy}L${kx} ${ky}L${fx} ${fy}`, color, 24, 13)}
+  <circle cx="${kx}" cy="${ky}" r="11" fill="${color}" stroke="${INK}" stroke-width="4"/><circle cx="${kx - 4}" cy="${ky - 4}" r="3.500" fill="#fff" opacity=".7"/></g>`;
+
+// Bánh xe có bề dày, lốp bóng và nan hoa (quay khi xe chạy).
+const wheel = (x, y, r, uid) => `<ellipse cx="${x + r * 0.22}" cy="${y + r * 0.08}" rx="${r}" ry="${r}" fill="#07040d"/>
+  <circle cx="${x}" cy="${y}" r="${r}" fill="url(#tyre${uid})" stroke="${INK}" stroke-width="4"/>
+  <circle cx="${x}" cy="${y}" r="${r * 0.6}" fill="url(#hub${uid})"/>
+  <g class="spoke" style="transform-origin:${x}px ${y}px"><path d="M${x - r * 0.5} ${y}h${r}M${x} ${y - r * 0.5}v${r}" stroke="${INK}" stroke-width="${r * 0.12}"/></g>
+  <circle cx="${x}" cy="${y}" r="${r * 0.22}" fill="#ffd23f" stroke="${INK}" stroke-width="2"/>`;
+const tube = (d, color) => limb(d, color, 30, 17, ' class="arm"');
 
 // Phần đi lại: back vẽ sau thân, front vẽ đè lên thân.
 export const BASES = {
-  wheels: { front: () => wheel(96, 296, 36) + wheel(344, 296, 36) },
+  wheels: { front: (uid) => wheel(96, 296, 36, uid) + wheel(344, 296, 36, uid) },
   legs: {
     back: (c) => [
       [[110, 210], [34, 150], [14, 320]], [[140, 240], [70, 214], [72, 332]],
@@ -36,7 +45,7 @@ export const BASES = {
     ].map((p, i) => spiderLeg(i, ...p, c)).join(''),
   },
   tracks: {
-    front: () => `<rect x="52" y="272" width="336" height="56" rx="28" fill="#2a2240" ${stroke(8)}/>${[84, 138, 193, 247, 302, 356].map((x) => wheel(x, 300, 19)).join('')}`,
+    front: (uid) => `<rect x="52" y="272" width="336" height="56" rx="28" fill="url(#tyre${uid})" ${stroke(8)}/>${[84, 138, 193, 247, 302, 356].map((x) => wheel(x, 300, 19, uid)).join('')}`,
   },
   tentacles: {
     back: (c) => ['M130 262q-30 40-90 56', 'M180 280q10 40-30 56', 'M260 280q-10 40 30 56', 'M310 262q30 40 90 56'].map((d) => tube(d, c)).join(''),
@@ -80,9 +89,11 @@ function eyes(count, mood, uid, top) {
         ? `<path d="M${x - r} ${y - r - 2}l${2 * r} 0" ${stroke(9)} stroke-linecap="round" transform="rotate(${x < 220 ? -18 : 18} ${x} ${y - r})"/>`
         : '';
     const tear = mood === 'sad' ? `<path class="drool" d="M${x} ${y + r + 4}q-10 16 0 20q10-4 0-20z" fill="#6fd3ff"/>` : '';
-    return `<circle cx="${x}" cy="${y}" r="${r + 9}" fill="${INK}"/><circle class="iris" cx="${x}" cy="${y}" r="${r}" fill="url(#iris${uid})"/>
+    return `<circle cx="${x + 5}" cy="${y + 7}" r="${r + 9}" fill="#000" opacity=".3"/><g class="eye"><circle cx="${x}" cy="${y}" r="${r + 9}" fill="${INK}"/><circle class="iris" cx="${x}" cy="${y}" r="${r}" fill="url(#iris${uid})"/>
       <ellipse class="pupil" cx="${x}" cy="${y}" rx="${r * (mood === 'surprised' ? 0.36 : 0.2)}" ry="${r * (mood === 'surprised' ? 0.36 : 0.72)}" fill="${INK}"/>
-      <circle cx="${x - r * 0.38}" cy="${y - r * 0.4}" r="${r * 0.16}" fill="#fff"/>${lid}${tear}`;
+      <circle cx="${x}" cy="${y}" r="${r}" fill="url(#ball${uid})"/>
+      <ellipse cx="${x - r * 0.34}" cy="${y - r * 0.44}" rx="${r * 0.3}" ry="${r * 0.19}" fill="#fff" opacity=".9" transform="rotate(-35 ${x - r * 0.34} ${y - r * 0.44})"/>
+      <circle cx="${x + r * 0.36}" cy="${y + r * 0.42}" r="${r * 0.08}" fill="#fff" opacity=".7"/>${lid}</g>${tear}`;
   }).join('');
 }
 
@@ -117,15 +128,25 @@ export function monster(spec, mood = 'happy') {
   const base = BASES[spec.base];
   const extra = EXTRAS[spec.extra];
   const top = TOPS[spec.body];
+  const shape = BODIES[spec.body];
   return `<svg class="monster" viewBox="-10 -30 460 375" aria-hidden="true" focusable="false">
     <defs><linearGradient id="skin${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${light}"/><stop offset="1" stop-color="${dark}"/></linearGradient>
+    <radialGradient id="shine${uid}" cx=".32" cy=".2" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+    <radialGradient id="ball${uid}" cx=".35" cy=".3" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+    <radialGradient id="tyre${uid}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#6a5c8c"/><stop offset="1" stop-color="#120b1f"/></radialGradient>
+    <radialGradient id="hub${uid}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f4f0ff"/><stop offset="1" stop-color="#5a4f7c"/></radialGradient>
     <radialGradient id="iris${uid}"><stop offset="0" stop-color="#fff36b"/><stop offset=".6" stop-color="#ff7a1a"/><stop offset="1" stop-color="#b3121f"/></radialGradient>
     <radialGradient id="maw${uid}"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#4a0a35"/></radialGradient></defs>
+    <ellipse class="shadow" cx="228" cy="330" rx="180" ry="15" fill="#000" opacity=".35"/>
+    <g class="rig">
     ${base.back?.(dark) ?? ''}${extra.back?.(top, light) ?? ''}
-    <path d="${BODIES[spec.body]}" style="fill:var(--skin, url(#skin${uid}))" ${stroke(10)}/>
+    <g transform="translate(18 10)"><path d="${shape}" style="fill:var(--skin, ${dark})" ${stroke(10)}/><path d="${shape}" fill="#000" opacity=".45"/></g>
+    <path d="${shape}" style="fill:var(--skin, url(#skin${uid}))" ${stroke(10)}/>
+    <path d="${shape}" fill="url(#shine${uid})"/>
     ${eyes(spec.eyes, mood, uid, top)}
     <g class="jaw">${mouth(mood, uid)}</g>
     <path class="drool" d="M146 236q3 24-4 40a11 11 0 1 0 22 0q-7-16-4-40z" fill="#8dff5c"/>
-    ${base.front?.() ?? ''}${extra.front?.(top, light) ?? ''}
+    ${base.front?.(uid) ?? ''}${extra.front?.(top, light) ?? ''}
+    </g>
   </svg>`;
 }

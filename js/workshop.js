@@ -4,7 +4,7 @@ import { COLORS_BODY, monster } from './monster.js';
 import { pillTabs } from './pill-tabs.js';
 import { MAX_SAVED, PARTS } from './roster.js';
 import { el, roar, store, t } from './shared.js';
-import { buddy, flash, monsterBox, playScreen, savedMonsters } from './ui.js';
+import { buddy, flash, monsterBox, playScreen, savedMonsters, sparkle } from './ui.js';
 
 export function workshopScreen(go) {
   const { body, color, eyes, base, extra } = buddy();
@@ -26,6 +26,7 @@ export function workshopScreen(go) {
         store.set('mine', [{ id, ...spec }, ...savedMonsters()].slice(0, MAX_SAVED));
         store.set('buddy', id);
         roar();
+        sparkle(hero, 24);
         say(t('saved'));
       }),
     ),

@@ -3,7 +3,7 @@ import { CARE } from './art.js';
 import { button } from './controls.js';
 import { MOODS, monster } from './monster.js';
 import { el, pop, t } from './shared.js';
-import { after, buddy, flash, monsterBox, nameOf, playScreen } from './ui.js';
+import { after, buddy, flash, monsterBox, nameOf, playScreen, sparkle } from './ui.js';
 
 export function feelingsScreen(go) {
   const pet = buddy();
@@ -30,6 +30,7 @@ export function feelingsScreen(go) {
       helped += 1;
       setMood('happy');
       pop(700);
+      sparkle(hero);
       flash(hero, 'is-chewing', 700);
       say(t(`care_${id}`, name));
       after(screen, 3000, () => {

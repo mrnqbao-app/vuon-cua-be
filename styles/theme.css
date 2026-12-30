@@ -154,7 +154,11 @@ h2 { font-size: clamp(20px, 3.4vmin, 32px); font-weight: 700; }
 
 /* Xe quái vật */
 .monster { width: 100%; height: 100%; display: block; overflow: visible; }
-.hero { flex: 1 1 0; min-height: 0; width: min(100%, 620px); animation: bob 2.6s ease-in-out infinite; }
+.hero { flex: 1 1 0; min-height: 0; width: min(100%, 620px); cursor: pointer; transform-origin: 50% 90%; animation: sway 5s ease-in-out infinite; }
+.monster .rig { transform-origin: 220px 320px; animation: float 2.6s ease-in-out infinite; }
+.monster .shadow { transform-origin: 228px 330px; animation: shade 2.6s ease-in-out infinite; }
+.monster .eye { transform-box: fill-box; transform-origin: center; animation: wink 4.5s infinite; }
+.hero.drive .monster .spoke, .hero.arrive .monster .spoke, .hero.dancing .monster .spoke { animation: turn .4s linear infinite; }
 .hero.small { width: 55%; flex: none; height: 100%; }
 .mini { width: 100%; aspect-ratio: 460 / 375; }
 .monster .jaw { transform-origin: 220px 174px; animation: breathe 2.4s ease-in-out infinite; }
@@ -169,11 +173,21 @@ h2 { font-size: clamp(20px, 3.4vmin, 32px); font-weight: 700; }
 .monster .spin { transform-origin: center; transform-box: fill-box; animation: spin .5s linear infinite; }
 .monster .waves { animation: fog 2s ease-in-out infinite alternate; }
 .is-chewing .monster .jaw { animation: chew .23s ease-in-out 3; }
-.tile .monster * , .option .monster * , .mini:not(.is-chewing) .monster * { animation: none; }
+.tile .monster * , .option .monster * , .btn.pick:not([aria-pressed="true"]) .mini:not(.is-chewing) .monster * { animation: none; }
+.tile .monster .rig { animation: float 2.6s ease-in-out infinite; }
+.tile:nth-child(even) .monster .rig { animation-delay: -1.3s; }
 .hero.still, .hero.still .monster * { animation-play-state: paused; }
 .hero.dancing { animation: dance .6s ease-in-out infinite; }
 .hero.drive { animation: drive 2.6s ease-in-out; }
 .arrive { animation: arrive .9s ease-out; }
+.hero.do-jump { animation: jump .8s ease-in-out; }
+.hero.do-flip { animation: flip .8s ease-in-out; }
+.hero.do-squish { animation: squish .8s ease-in-out; }
+.hero.do-shake { animation: shake .8s ease-in-out; }
+.spark { position: fixed; width: clamp(18px, 4vmin, 34px); aspect-ratio: 1; pointer-events: none; z-index: 6; }
+.spark svg { width: 100%; height: 100%; display: block; }
+.actions { display: flex; align-items: center; gap: 12px; }
+.btn.btn-music[aria-pressed="true"] { outline: none; }
 
 /* Ga, xưởng, gara */
 .station { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: var(--gap); }
@@ -198,6 +212,15 @@ h2 { font-size: clamp(20px, 3.4vmin, 32px); font-weight: 700; }
 .flyer { position: fixed; pointer-events: none; z-index: 5; }
 .flyer svg { width: 100%; height: 100%; }
 
+@keyframes sway { 0%, 100% { transform: perspective(900px) rotateY(-11deg); } 50% { transform: perspective(900px) rotateY(11deg); } }
+@keyframes float { 50% { transform: translateY(-14px) scale(.985, 1.02); } }
+@keyframes shade { 50% { transform: scale(.86); opacity: .22; } }
+@keyframes wink { 0%, 92%, 100% { transform: none; } 95% { transform: scaleY(.08); } }
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes jump { 15% { transform: scale(1.12, .84); } 50% { transform: translateY(-22%) scale(.92, 1.1); } 80% { transform: scale(1.08, .9); } }
+@keyframes flip { to { transform: perspective(900px) rotateY(360deg); } }
+@keyframes squish { 30% { transform: scale(1.25, .7); } 60% { transform: scale(.86, 1.18); } }
+@keyframes shake { 20%, 60% { transform: rotate(-9deg); } 40%, 80% { transform: rotate(9deg); } }
 @keyframes fog { to { transform: translateX(12%); } }
 @keyframes glow { to { filter: drop-shadow(0 0 12px #ffb020); } }
 @keyframes breathe { 50% { transform: scaleY(1.05); } }

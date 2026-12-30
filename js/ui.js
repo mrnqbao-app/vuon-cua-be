@@ -1,8 +1,8 @@
 // Mảnh giao diện dùng chung cho các trò chơi.
-import { homeButton, iconButton } from './controls.js';
+import { homeButton, iconButton, musicButton } from './controls.js';
 import { monster } from './monster.js';
 import { ROSTER, isValidSpec } from './roster.js';
-import { el, getLang, speak, store, t } from './shared.js';
+import { el, getLang, pop, roar, speak, store, t } from './shared.js';
 
 export const savedMonsters = () => (store.get('mine') || []).filter(isValidSpec);
 
@@ -15,7 +15,45 @@ export function buddy() {
 }
 
 export function monsterBox(spec, className = 'hero', mood = 'happy') {
-  return el('div', { class: className, html: monster(spec, mood) });
+  const box = el('div', { class: className, html: monster(spec, mood) });
+  if (className.startsWith('hero')) box.addEventListener('pointerdown', () => trick(box));
+  return box;
+}
+
+const TRICKS = ['jump', 'flip', 'squish', 'shake'];
+let lastTrick = -1;
+
+/** Chạm vào xe thì nó làm trò, mỗi lần một kiểu. */
+function trick(box) {
+  const busy = ['still', 'dancing', 'drive', 'is-chewing', ...TRICKS.map((n) => `do-${n}`)];
+  if (busy.some((c) => box.classList.contains(c))) return;
+  lastTrick = (lastTrick + 1) % TRICKS.length;
+  if (lastTrick === 0) roar();
+  else pop(300 + lastTrick * 160);
+  flash(box, `do-${TRICKS[lastTrick]}`, 800);
+  sparkle(box);
+}
+
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l3 7.5 8 .6-6 5.2 1.9 7.8L12 18l-6.9 4.1L7 14.3 1 9.100 9 8.500z" fill="currentColor"/></svg>';
+const SPARKS = ['#ffd23f', '#7dffb4', '#ff9ad0', '#62c8ff'];
+
+/** Chùm sao bắn ra từ giữa một phần tử. */
+export function sparkle(node, count = 14) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = node.getBoundingClientRect();
+  for (let i = 0; i < count; i += 1) {
+    const star = el('div', { class: 'spark', html: STAR });
+    star.style.left = `${box.left + box.width / 2}px`;
+    star.style.top = `${box.top + box.height / 2}px`;
+    star.style.color = SPARKS[i % SPARKS.length];
+    document.body.append(star);
+    const angle = (i / count) * Math.PI * 2 + Math.random() * 0.5;
+    const reach = Math.min(box.width, box.height) * (0.35 + Math.random() * 0.3);
+    star.animate([
+      { transform: 'translate(-50%, -50%) scale(.3)', opacity: 1 },
+      { transform: `translate(calc(-50% + ${Math.cos(angle) * reach}px), calc(-50% + ${Math.sin(angle) * reach}px)) scale(1.2) rotate(200deg)`, opacity: 0 },
+    ], { duration: 750, easing: 'ease-out' }).onfinish = () => star.remove();
+  }
 }
 
 /** Thêm class rồi gỡ, để chạy lại một hiệu ứng. */
@@ -31,6 +69,11 @@ export const after = (screen, ms, fn) => setTimeout(() => screen.isConnected && 
 
 /** Khung màn chơi: nút về nhà, tiêu đề, nút nghe lại, câu thoại. */
 export function playScreen(go, title, ...children) {
+  const track = ['workshop', 'garage'].includes(go.current) ? 'garden' : 'play';
+  return frame(go, title, go.current === 'dance' ? null : musicButton(track), children);
+}
+
+function frame(go, title, music, children) {
   const line = el('h2', { class: 'line', 'aria-live': 'polite' });
   const say = (text) => {
     line.textContent = text;
@@ -40,7 +83,10 @@ export function playScreen(go, title, ...children) {
     el('header', { class: 'header' },
       homeButton(go),
       el('h1', {}, title),
-      iconButton('listen', t('listen'), () => speak(line.textContent)),
+      el('div', { class: 'actions' },
+        ...(music ? [music] : []),
+        iconButton('listen', t('listen'), () => speak(line.textContent)),
+      ),
     ),
     line,
     ...children,

@@ -1,5 +1,6 @@
 // Điều khiển chung. Màn hình không tự tạo nút riêng.
 import { ICONS } from './art.js';
+import { musicOn, setMusicOn } from './music.js';
 import { el, pop, t } from './shared.js';
 
 export function button(label, onTap) {
@@ -50,6 +51,18 @@ export function holdButton(icon, label, onDone, ms = 3000) {
     onkeyup: cancel,
     oncontextmenu: (e) => e.preventDefault(),
   });
+  return node;
+}
+
+/** Bật/tắt nhạc nền. track: bản phát khi bật lại. */
+export function musicButton(track) {
+  const node = iconButton(musicOn() ? 'musicOn' : 'musicOff', t('music'), () => {
+    setMusicOn(!musicOn(), track);
+    node.innerHTML = ICONS[musicOn() ? 'musicOn' : 'musicOff'];
+    node.setAttribute('aria-pressed', String(musicOn()));
+  });
+  node.classList.add('btn-music');
+  node.setAttribute('aria-pressed', String(musicOn()));
   return node;
 }
 

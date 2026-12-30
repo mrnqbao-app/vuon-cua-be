@@ -3,7 +3,7 @@ import { candy } from './art.js';
 import { button } from './controls.js';
 import { BITES_TO_BURP, CANDIES, feed, nextWish } from './feed-logic.js';
 import { burp, chomp, el, t } from './shared.js';
-import { after, buddy, monsterBox, nameOf, playScreen } from './ui.js';
+import { after, buddy, monsterBox, nameOf, playScreen, sparkle } from './ui.js';
 
 const hexOf = (id) => CANDIES.find((c) => c.id === id).hex;
 
@@ -43,6 +43,7 @@ export function feedScreen(go) {
       flyer.remove();
       hero.classList.add('is-chewing');
       chomp();
+      sparkle(hero, 10);
       hero.style.setProperty('--skin', color.hex);
       state = feed(state, color.id);
       belly.append(el('span', { style: `background:${color.hex}` }));

@@ -52,6 +52,18 @@ export function el(tag, props = {}, ...children) {
   return node;
 }
 
+let speakHook = () => {};
+export const onSpeak = (fn) => { speakHook = fn; };
+
+/** AudioContext dùng chung; gọi lần đầu từ một cú chạm. */
+export function audioContext() {
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return null;
+  audio ??= new Ctx();
+  if (audio.state !== 'running' && !document.hidden) audio.resume();
+  return audio;
+}
+
 /** Đọc to bằng giọng có sẵn trên máy. Trả về false nếu máy không hỗ trợ. */
 export function speak(text) {
   const synth = window.speechSynthesis;
@@ -65,6 +77,7 @@ export function speak(text) {
   utterance.pitch = 1.1;
   synth.cancel();
   synth.speak(utterance);
+  speakHook(text.length * 85 + 700); // ước lượng thời gian đọc
   return true;
 }
 
@@ -72,10 +85,7 @@ let audio;
 
 /** Một nốt tổng hợp, không cần file. Gọi lần đầu từ một cú chạm. */
 function tone(from, to, length, delay = 0, type = 'sine') {
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  if (!Ctx) return;
-  audio ??= new Ctx();
-  if (audio.state !== 'running') audio.resume();
+  if (!audioContext()) return;
   const osc = audio.createOscillator();
   const gain = audio.createGain();
   const start = audio.currentTime + delay;

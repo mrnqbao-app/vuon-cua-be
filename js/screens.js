@@ -1,5 +1,5 @@
 // Mỗi hàm trả về một màn hình. go(tên, tham số) để chuyển.
-import { button, holdButton, homeButton } from './controls.js';
+import { button, holdButton, homeButton, musicButton } from './controls.js';
 import { danceScreen } from './dance.js';
 import { feedScreen } from './feed.js';
 import { feelingsScreen } from './feelings.js';
@@ -54,10 +54,13 @@ function garden(go) {
     el('header', { class: 'header' },
       holdButton('grownups', t('grownups'), () => go('gate')),
       el('h1', {}, t('appName')),
-      languageTabs(() => {
-        go('garden');
-        speak(t('hello'));
-      }),
+      el('div', { class: 'actions' },
+        musicButton('garden'),
+        languageTabs(() => {
+          go('garden');
+          speak(t('hello'));
+        }),
+      ),
     ),
     el('div', { class: 'garden' }, ...tiles),
   );

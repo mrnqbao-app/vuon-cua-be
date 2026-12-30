@@ -1,5 +1,5 @@
 // Đổi VERSION mỗi khi phát hành file mới.
-const VERSION = 'r1-2';
+const VERSION = 'r1-3';
 const FILES = [
   './',
   'index.html',
@@ -14,6 +14,7 @@ const FILES = [
   'js/feelings.js',
   'js/garage.js',
   'js/monster.js',
+  'js/music.js',
   'js/pill-tabs.js',
   'js/roster.js',
   'js/screens.js',
